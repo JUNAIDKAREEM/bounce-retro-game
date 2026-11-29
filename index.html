@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOUNCE — Retro Arcade Platformer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&family=Instrument+Sans:wght@500;600;700&family=Red+Hat+Mono:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/sound.js"></script>
+  <script defer src="js/levels.js"></script>
+  <script defer src="js/physics.js"></script>
+  <script defer src="js/renderer.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <div class="arcade-shell">
+    <!-- Arcade Cabinet Container -->
+    <div class="arcade-cabinet">
+
+      <!-- 1. Top Arcade Header Bar -->
+      <header class="cabinet-header">
+        <div class="brand-group">
+          <div class="brand-ball-emblem" aria-hidden="true">
+            <span class="brand-ball-highlight"></span>
+          </div>
+          <div class="brand-titles">
+            <span data-design-text-token="headline-md" class="type-headline-md brand-name">BOUNCE</span>
+            <span data-design-text-token="label-sm" class="type-label-sm brand-tag">Arcade</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <!-- Sound FX Mute/Unmute -->
+          <button
+            id="btn-sound"
+            data-component-id="button-icon"
+            data-component-type="button"
+            data-component-variant="icon"
+            type="button"
+            aria-label="Mute or unmute sound effects"
+            title="Toggle Sound FX"
+            class="btn-icon"
+          >
+            <span id="icon-sound" class="material-symbols-outlined">volume_up</span>
+          </button>
+
+          <!-- Restart Level -->
+          <button
+            id="btn-restart"
+            data-component-id="button-with-icon"
+            data-component-type="button"
+            data-component-variant="with-icon"
+            type="button"
+            class="btn-with-icon type-label-sm"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-sm" class="btn-text-desktop">Restart</span>
+          </button>
+
+          <!-- Controls Help Trigger -->
+          <button
+            id="btn-help"
+            data-component-id="button-icon"
+            data-component-type="button"
+            data-component-variant="icon"
+            type="button"
+            aria-label="Open controls and game rules"
+            title="Controls Help"
+            class="btn-icon"
+          >
+            <span class="material-symbols-outlined">help</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 2. Main Game Viewport (16:9 Responsive Canvas) -->
+      <main class="game-viewport">
+        <canvas id="game-canvas" width="960" height="540"></canvas>
+
+        <!-- In-Game HUD Overlay (Top of Canvas) -->
+        <div id="hud-overlay" class="hud-overlay">
+          <!-- Left Group: Lives & Rings -->
+          <div class="hud-group">
+            <!-- Lives Pill -->
+            <div
+              data-component-id="badge-numeric"
+              data-component-type="badge"
+              data-component-variant="numeric"
+              class="hud-pill"
+            >
+              <span data-design-text-token="label-sm" class="type-label-sm hud-label hud-label--spaced">Lives</span>
+              <div id="hud-lives" class="hud-lives" aria-label="Lives remaining">
+                <span class="life-dot"></span>
+                <span class="life-dot"></span>
+                <span class="life-dot"></span>
+              </div>
+            </div>
+
+            <!-- Rings Collected Pill -->
+            <div
+              data-component-id="badge-numeric"
+              data-component-type="badge"
+              data-component-variant="numeric"
+              class="hud-pill"
+            >
+              <span class="ring-glyph" aria-hidden="true"></span>
+              <span id="hud-rings" data-design-text-token="mono-md" class="type-mono-md">00 / 08</span>
+            </div>
+          </div>
+
+          <!-- Right Group: Level & Score -->
+          <div class="hud-group">
+            <span
+              id="hud-level"
+              data-component-id="badge-status"
+              data-component-type="badge"
+              data-component-variant="status"
+              class="hud-pill hud-pill--status"
+            >
+              <span data-design-text-token="label-sm" class="type-label-sm">Level 1</span>
+            </span>
+
+            <div
+              data-component-id="badge-numeric"
+              data-component-type="badge"
+              data-component-variant="numeric"
+              class="hud-pill"
+            >
+              <span data-design-text-token="label-sm" class="type-label-sm hud-label">Score</span>
+              <span id="hud-score" data-design-text-token="mono-md" class="type-mono-md">0000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Start Screen Overlay (Frosted Glass over live animated canvas) -->
+        <section id="overlay-start" class="overlay-backdrop">
+          <div class="overlay-card overlay-card--start">
+            <div class="card-hero">
+              <h1
+                data-component-id="typography-display"
+                data-component-type="typography"
+                data-component-variant="display"
+                data-design-text-token="display-lg"
+                class="type-display summary-heading"
+              >BOUNCE</h1>
+              <p
+                data-component-id="typography-body"
+                data-component-type="typography"
+                data-component-variant="body"
+                data-design-text-token="body-md"
+                class="type-body-md card-subtitle"
+              >Pass through every golden ring to unlock the striped exit gate.</p>
+            </div>
+
+            <!-- Select Level Grid (3 Playable Stages) -->
+            <div class="level-section">
+              <span data-design-text-token="label-sm" class="type-label-sm level-section-label">Select Level</span>
+              <div id="level-selector" class="level-grid">
+                <button type="button" data-level="0" class="level-pick-btn is-active">
+                  <span data-design-text-token="mono-sm" class="type-mono-sm level-pick-code">LVL 1</span>
+                  <span data-design-text-token="label-sm" class="type-label-sm level-pick-name">Courtyard</span>
+                </button>
+                <button type="button" data-level="1" class="level-pick-btn">
+                  <span data-design-text-token="mono-sm" class="type-mono-sm level-pick-code">LVL 2</span>
+                  <span data-design-text-token="label-sm" class="type-label-sm level-pick-name">Gauntlet</span>
+                </button>
+                <button type="button" data-level="2" class="level-pick-btn">
+                  <span data-design-text-token="mono-sm" class="type-mono-sm level-pick-code">LVL 3</span>
+                  <span data-design-text-token="label-sm" class="type-label-sm level-pick-name">Reservoir</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Primary CTA -->
+            <button
+              id="btn-play"
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              type="button"
+              class="btn-primary btn-play-full type-label-lg"
+            >
+              <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-lg">Play Game</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Level Complete / Victory Modal Overlay -->
+        <section id="overlay-complete" class="hidden overlay-backdrop overlay-backdrop--modal">
+          <div class="overlay-card overlay-card--summary">
+            <div class="summary-badge-wrap">
+              <div class="summary-icon-badge summary-icon-badge--gold" aria-hidden="true">
+                <span class="material-symbols-outlined icon-filled">emoji_events</span>
+              </div>
+              <div class="card-hero">
+                <span id="complete-eyebrow" data-design-text-token="label-sm" class="type-label-sm eyebrow-gold">Stage Clear</span>
+                <h2 id="complete-title" data-design-text-token="headline-lg" class="type-headline-lg summary-heading">Level 1 Complete</h2>
+              </div>
+            </div>
+
+            <div class="stats-box">
+              <div class="stat-row">
+                <span data-design-text-token="body-md" class="type-body-md stat-label">Rings Collected</span>
+                <span id="stat-rings" data-design-text-token="mono-md" class="type-mono-md stat-value-gold">08 / 08</span>
+              </div>
+              <div class="stat-row">
+                <span data-design-text-token="body-md" class="type-body-md stat-label">Time Bonus</span>
+                <span id="stat-bonus" data-design-text-token="mono-md" class="type-mono-md stat-value-water">+450</span>
+              </div>
+              <div class="stat-row stat-row--divider">
+                <span data-design-text-token="label-lg" class="type-label-lg stat-label--strong">Total Score</span>
+                <span id="stat-total" data-design-text-token="mono-md" class="type-mono-md stat-value-strong">1250</span>
+              </div>
+            </div>
+
+            <div class="modal-actions-row">
+              <button id="btn-menu-complete" type="button" class="btn-secondary type-label-lg">
+                <span data-design-text-token="label-lg">Stages</span>
+              </button>
+              <button
+                id="btn-next-level"
+                data-component-id="button-primary"
+                data-component-type="button"
+                data-component-variant="primary"
+                type="button"
+                class="btn-primary btn-primary--flex type-label-lg"
+              >
+                <span id="btn-next-label" data-design-text-token="label-lg">Next Level</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Game Over Modal Overlay -->
+        <section id="overlay-gameover" class="hidden overlay-backdrop overlay-backdrop--modal">
+          <div class="overlay-card overlay-card--summary">
+            <div class="summary-badge-wrap">
+              <div class="summary-icon-badge summary-icon-badge--crimson" aria-hidden="true">
+                <span class="material-symbols-outlined icon-filled">heart_broken</span>
+              </div>
+              <div class="card-hero">
+                <span data-design-text-token="label-sm" class="type-label-sm eyebrow-crimson">Out of Lives</span>
+                <h2 data-design-text-token="headline-lg" class="type-headline-lg summary-heading">Game Over</h2>
+              </div>
+            </div>
+
+            <div class="stats-box">
+              <div class="stat-row">
+                <span data-design-text-token="body-md" class="type-body-md stat-label">Rings Collected</span>
+                <span id="go-rings" data-design-text-token="mono-md" class="type-mono-md stat-value-gold">03 / 08</span>
+              </div>
+              <div class="stat-row">
+                <span data-design-text-token="body-md" class="type-body-md stat-label">Time Bonus</span>
+                <span data-design-text-token="mono-md" class="type-mono-md stat-value-muted">+0</span>
+              </div>
+              <div class="stat-row stat-row--divider">
+                <span data-design-text-token="label-lg" class="type-label-lg stat-label--strong">Final Score</span>
+                <span id="go-score" data-design-text-token="mono-md" class="type-mono-md stat-value-strong">300</span>
+              </div>
+            </div>
+
+            <div class="modal-actions-row">
+              <button id="btn-menu-gameover" type="button" class="btn-secondary type-label-lg">
+                <span data-design-text-token="label-lg">Stages</span>
+              </button>
+              <button
+                id="btn-try-again"
+                data-component-id="button-primary"
+                data-component-type="button"
+                data-component-variant="primary"
+                type="button"
+                class="btn-primary btn-primary--flex type-label-lg"
+              >
+                <span data-design-text-token="label-lg">Try Again</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Controls Help Modal Overlay -->
+        <section id="overlay-help" class="hidden overlay-backdrop overlay-backdrop--help">
+          <div
+            data-component-id="modal-standard"
+            data-component-type="modal"
+            data-component-variant="standard"
+            class="overlay-card overlay-card--help"
+          >
+            <header class="help-header">
+              <div>
+                <h2 data-design-text-token="headline-md" class="type-headline-md summary-heading">Controls &amp; Arcade Guide</h2>
+                <p data-design-text-token="body-md" class="type-body-md help-subtitle">Master momentum, buoyancy, and elastic bounces.</p>
+              </div>
+              <button id="btn-close-help" type="button" aria-label="Close help modal" class="btn-modal-close">
+                <span class="material-symbols-outlined">close</span>
+              </button>
+            </header>
+
+            <div class="help-keybinds">
+              <div class="keybind-row">
+                <span data-design-text-token="body-md" class="type-body-md stat-label--strong">Roll Left / Right</span>
+                <span data-design-text-token="mono-sm" class="type-mono-sm keybind-keys">A / D or &larr; / &rarr;</span>
+              </div>
+              <div class="keybind-row">
+                <span data-design-text-token="body-md" class="type-body-md stat-label--strong">Bounce / Jump</span>
+                <span data-design-text-token="mono-sm" class="type-mono-sm keybind-keys">W / Space / &uarr;</span>
+              </div>
+              <div class="keybind-row">
+                <span data-design-text-token="body-md" class="type-body-md stat-label--strong">Quick Restart</span>
+                <span data-design-text-token="mono-sm" class="type-mono-sm keybind-keys">R</span>
+              </div>
+              <p data-design-text-token="body-md" class="type-body-md help-rules">
+                Collect all golden rings (turning them silver) to open the striped exit gate. Avoid metallic spikes, use rubber blocks for super-bounces, and float upward inside blue water pools.
+              </p>
+            </div>
+
+            <footer class="help-footer">
+              <button id="btn-resume-help" type="button" class="btn-primary btn-primary--compact type-label-lg">
+                <span data-design-text-token="label-lg">Got It</span>
+              </button>
+            </footer>
+          </div>
+        </section>
+      </main>
+
+      <!-- 3. Bottom Control Bar -->
+      <footer class="cabinet-footer">
+        <!-- Keyboard Legend -->
+        <div class="keyboard-legend">
+          <div class="legend-group">
+            <kbd class="keycap type-mono-sm">A / D</kbd>
+            <span data-design-text-token="label-sm" class="type-label-sm">or</span>
+            <kbd class="keycap type-mono-sm">&larr; / &rarr;</kbd>
+            <span data-design-text-token="label-sm" class="type-label-sm">Roll</span>
+          </div>
+          <div class="legend-group">
+            <kbd class="keycap type-mono-sm">W / Space / &uarr;</kbd>
+            <span data-design-text-token="label-sm" class="type-label-sm">Bounce</span>
+          </div>
+        </div>
+
+        <!-- On-Screen Touch / Click Controls for Mobile & Tablet -->
+        <div class="touch-controls">
+          <button id="touch-left" type="button" aria-label="Roll Left" class="touch-btn touch-btn--dir">
+            <span class="material-symbols-outlined">arrow_back</span>
+          </button>
+          <button id="touch-right" type="button" aria-label="Roll Right" class="touch-btn touch-btn--dir">
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </button>
+          <button id="touch-jump" type="button" aria-label="Bounce" class="touch-btn touch-btn--jump type-label-lg">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
+            <span data-design-text-token="label-sm" class="type-label-sm touch-jump-text">Bounce</span>
+          </button>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+</body>
+</html>

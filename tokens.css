@@ -1,0 +1,142 @@
+/* ==========================================================================
+   Bounce Arcade — Design System Tokens
+   Extracted from Stitch Project: "Retro Red Ball Platformer" (Bounce Arcade)
+   ========================================================================== */
+
+:root {
+  /* Game World Palette */
+  --color-cabinet-navy: #0F172A;
+  --color-sky-backdrop: #87CEEB;
+  --color-terracotta-brick: #B22222;
+  --color-terracotta-highlight: #D13B3B;
+  --color-brick-mortar: #7A1515;
+  --color-crimson-ball: #FF1E1E;
+  --color-crimson-stroke: #990000;
+  --color-arcade-gold: #FFD700;
+  --color-gold-highlight: #FFF3B0;
+  --color-silver-ring: #94A3B8;
+  --color-silver-highlight: #64748B;
+  --color-spike-steel: #475569;
+  --color-water-pool: #38BDF8;
+
+  /* Light Role Tokens */
+  --color-light-primary: #BC000B;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #EA0011;
+  --color-light-on-primary-container: #FFFBFF;
+  --color-light-secondary: #705D00;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FCD400;
+  --color-light-on-secondary-container: #3A3000;
+  --color-light-tertiary: #006097;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-background: #FAF8FF;
+  --color-light-on-background: #131B2E;
+  --color-light-surface: #FAF8FF;
+  --color-light-surface-container-low: #F2F3FF;
+  --color-light-surface-container: #EAEDFF;
+  --color-light-surface-container-high: #E2E7FF;
+  --color-light-on-surface: #131B2E;
+  --color-light-on-surface-variant: #475569;
+  --color-light-outline: #94A3B8;
+  --color-light-outline-variant: #CBD5E1;
+
+  /* Dark Role Tokens (Active Cabinet Theme) */
+  --color-dark-primary: #FF4D4D;
+  --color-dark-on-primary: #1A0001;
+  --color-dark-primary-container: #BC000B;
+  --color-dark-on-primary-container: #FFEDEA;
+  --color-dark-secondary: #FFD700;
+  --color-dark-on-secondary: #221B00;
+  --color-dark-secondary-container: #544600;
+  --color-dark-on-secondary-container: #FFF0C2;
+  --color-dark-tertiary: #38BDF8;
+  --color-dark-on-tertiary: #001D32;
+  --color-dark-background: #0F172A;
+  --color-dark-on-background: #F8FAFC;
+  --color-dark-surface: #0F172A;
+  --color-dark-surface-container-low: #131C31;
+  --color-dark-surface-container: #1E293B;
+  --color-dark-surface-container-high: #334155;
+  --color-dark-on-surface: #F8FAFC;
+  --color-dark-on-surface-variant: #94A3B8;
+  --color-dark-outline: #64748B;
+  --color-dark-outline-variant: #334155;
+
+  /* Font Families */
+  --font-display: 'Alatsi', sans-serif;
+  --font-headline: 'Alatsi', sans-serif;
+  --font-title: 'Instrument Sans', sans-serif;
+  --font-body: 'Instrument Sans', sans-serif;
+  --font-label: 'Instrument Sans', sans-serif;
+  --font-mono: 'Red Hat Mono', monospace;
+
+  /* Typography Scale */
+  --text-display-lg-size: 56px;
+  --text-display-lg-lh: 60px;
+  --text-display-lg-ls: 2px;
+
+  --text-display-lg-mobile-size: 32px;
+  --text-display-lg-mobile-lh: 36px;
+  --text-display-lg-mobile-ls: 1.5px;
+
+  --text-headline-lg-size: 32px;
+  --text-headline-lg-lh: 38px;
+  --text-headline-lg-ls: 1px;
+
+  --text-headline-md-size: 24px;
+  --text-headline-md-lh: 30px;
+  --text-headline-md-ls: 0.5px;
+
+  --text-title-md-size: 18px;
+  --text-title-md-lh: 24px;
+  --text-title-md-ls: 0px;
+
+  --text-body-md-size: 14px;
+  --text-body-md-lh: 20px;
+  --text-body-md-ls: 0px;
+
+  --text-label-lg-size: 14px;
+  --text-label-lg-lh: 20px;
+  --text-label-lg-ls: 0.25px;
+
+  --text-label-sm-size: 12px;
+  --text-label-sm-lh: 16px;
+  --text-label-sm-ls: 0.5px;
+
+  --text-mono-md-size: 14px;
+  --text-mono-md-lh: 18px;
+  --text-mono-md-ls: 0.5px;
+
+  --text-mono-sm-size: 12px;
+  --text-mono-sm-lh: 16px;
+  --text-mono-sm-ls: 0.25px;
+
+  /* Spacing Rhythm */
+  --gutter-xs: 4px;
+  --gutter-sm: 8px;
+  --gutter-md: 12px;
+  --gutter-lg: 16px;
+  --gutter-xl: 24px;
+  --page-margin: 16px;
+
+  /* Shape / Border Radius */
+  --radius-sm: 6px;
+  --radius-default: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --duration-state-change: 100ms;
+  --ease-state-change: ease-out;
+  --duration-surface-enter: 200ms;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.35), 0 4px 6px -4px rgba(0, 0, 0, 0.25);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+}
